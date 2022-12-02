@@ -63,4 +63,8 @@ react-wai 컴포넌트 개선사항이나, allWAIs 웹사이트에 대한 개선
 
 ## 사용할 기술 스택
 ### 1. React
+### 1-1 React Router
+### 1-2 React Context API
 ### 2. Typescript
+### 3. emotion
+### 4. Gitpage
