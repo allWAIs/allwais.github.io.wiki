@@ -14,7 +14,7 @@ allWAIs 페이지 작성
 트러블 슈팅
 
 
-1. webpack으로 번들링한 파일에서 import 가능한 function이 한개도 없었다.
+1. webpack으로 번들링한 파일에서 import 가능한 function이 한 개도 없었다.
 
 - webpack의 번들링에서 자세한 문제점을 찾기 위하여, 압축과 랜덤화시키는 함수들을 모두 제외시켰다.
 
