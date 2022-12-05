@@ -9,3 +9,24 @@ allWAIs 계획 검토
 
 2022.12.01
 allWAIs 페이지 작성
+
+2022.12.02~2022.12.04 트러블 슈팅
+
+
+1. webpack으로 번들링한 파일에서 import 가능한 function이 한개도 없었다.
+- webpack의 번들링에서 자세한 문제점을 찾기 위하여, 압축과 랜덤화시키는 함수들을 모두 제외시켰다.
+- 번들링된 파일이 문제가 없다고 판단되어, 번들링된 파일을 node_module에서 src 폴더로 이동시켰다.
+<br/>
+2. eslint와 다른 많은 문제들이 생겼다.
+- webpack이 문제 있게 번들링시킨 것인가? 라고 생각하고 검색해봤으나 문제가 없었다.
+- eslint disable을 시키니 문제가 없이 실행되었다.
+<br/>
+3. https://browser.esm.js.map/에 대한 Compiled error가 생겼다.
+![image](https://user-images.githubusercontent.com/18400730/205528576-7ea5d7b4-7870-476a-a2f3-a7318ab83439.png)
+- webpack에서 map에 대한 loader를 설치하는 것으로 해결했다.
+<br/>
+4. Cannot read properties of null
+![image](https://user-images.githubusercontent.com/18400730/205528682-e0308f65-4c3e-4339-ac04-d1105fdd169f.png)
+- esbuild가 styled components를 해결하지 못해서 생긴 문제였다. babel을 세팅한 후 esbuild를 실행하거나, babel을 선택해야하는 선택지가 생겼다.
+- allWAIs 팀원과의 회의로 이전에 ts로 전환하자는 의견이 있어서, babel과 ts로 진행할 것 같다.
+<br/>
