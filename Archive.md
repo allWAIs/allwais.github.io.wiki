@@ -53,3 +53,11 @@ allWAIs 페이지 작성
 프로젝트 툴체인을 알고 있는 범위 내에서, 새로 배우고 싶은 것을 얹었기 때문에, 프로젝트에 어울리는 번들러를 찾지 못한 것 같다.
 <br/>
 주말간의 트러블 슈팅을 하면서, ES module을 쉽게 적용할 수 있는 rollup으로 수정하기로 하였다.
+
+# 2022.12.06
+
+react-wai library의 peerdependencies에 있는 react와 allWAIs dependencies에 있는 react가 충돌이 일어났다.
+![image](https://user-images.githubusercontent.com/18400730/205901287-68ce0335-565f-4611-9492-fd5c19805f15.png)
+
+<br/>
+이를 해결하기 위하여 dependencies, devdependencies, peerdependencies를 공부하였다. dependencies는 일반적인 실행에서 사용되는 node modules를 이야기하고, devdependencies 같은 경우는 런타임에는 실행되지않고 개발환경에서만 실행되고, peerdependencies는 버전이 호환성으로 강제되는 경우에 사용되었다. 라이브러리에서는 peerdependencies를 사용하라고 사용해서 문제가 생겼던 것 같다.
