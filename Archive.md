@@ -61,3 +61,20 @@ react-wai library의 peerdependencies에 있는 react와 allWAIs dependencies에
 
 <br/>
 이를 해결하기 위하여 dependencies, devdependencies, peerdependencies를 공부하였다. dependencies는 일반적인 실행에서 사용되는 node modules를 이야기하고, devdependencies 같은 경우는 런타임에는 실행되지않고 개발환경에서만 실행되고, peerdependencies는 버전이 호환성으로 강제되는 경우에 사용되었다. 라이브러리에서는 peerdependencies를 사용하라고 사용해서 문제가 생겼던 것 같다.
+
+# 2022.12.07
+프리티어와 eslint를 어제 적용하였더니, cr에러가 발생했다.
+![image](https://user-images.githubusercontent.com/18400730/206061824-bcd63f21-3cb7-4df9-a600-394272719e4d.png)
+<br/>
+eslint파일에 prettier endOfLine을 적용하여 해결하였다
+```
+    rules: {
+        'prettier/prettier': [
+            'error',
+            {
+                endOfLine: 'auto',
+            },
+        ],
+    },
+
+```
