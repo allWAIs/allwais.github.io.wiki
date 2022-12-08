@@ -120,3 +120,14 @@ package.json scripts:deploy를 다음과 같이 수정하는 것으로 npm run d
 ```
 "deploy": "npm run build && npm run removebuild && gh-pages -d build && npm run addbuild"
 ```
+
+## 문제점
+![image](https://user-images.githubusercontent.com/18400730/206390221-8074d2f3-f871-4b42-9988-2e1453536c5b.png)
+
+## 해결책
+library를 배포할 때 type을 module로 배포해준 것이 문제가 됬었다. next.js와 같은 ssr 방식을 사용하는경우 외부 모듈을 가져올 때 cjs를 사용하는 경우를 대비하여 type을 비워두고, main에 cjs module에 esm을 배치시켜서 해결했다.
+```
+  "main": "index.cjs.js",
+  "types": "index.d.ts",
+  "module": "index.esm.js",
+```
