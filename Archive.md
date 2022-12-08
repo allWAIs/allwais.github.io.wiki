@@ -78,3 +78,45 @@ eslint파일에 prettier endOfLine을 적용하여 해결하였다
     },
 
 ```
+
+# 2022.12.08
+gh-pages를 publish는 build 폴더에 bundle된 파일을 업로드한다. 문제는, 이 파일이 git에 올라갈 필요가 없는데 불필요하게 업데이트가 되기 때문에 git에 build의 업로드를 막기 위하여 gitignore에서 제외해야한다.
+
+## 문제점
+git에 업로드할 때 build폴더가 gitignore에 없어야하지만, gh-pages에서 업로드를 위해서는 build가 gitignore에 없어야한다
+
+## 해결책
+```
+npm run build
+remove build/ .gitignore
+gh-pages -d build
+add build/ .gitignore
+```
+물론 remove build/ .gitignore와, add build/ .gitignore는 존재하지 않는 명령어이기 때문에 이를 새로 만들어줄 필요가 있었다. 명령어를 remove add 두 개로 나누기 때문에, cmd 폴더에 파일을 addBuild.js, removeBuild.js 두개로 만들었다.
+
+removeBuild.js
+```
+import { readFileSync, writeFileSync } from 'fs';
+
+const fileOptions = { encoding: 'utf8', flag: 'r' };
+const fileText = readFileSync('.gitignore', fileOptions);
+
+console.log('remove build/ in .gitignore');
+writeFileSync('./.gitignore', fileText.replace('\nbuild/', ''));
+```
+
+addBuild.js
+```
+import { readFileSync, writeFileSync } from 'fs';
+
+const fileOptions = { encoding: 'utf8', flag: 'r' };
+const fileText = readFileSync('.gitignore', fileOptions);
+
+console.log('add build/ in .gitignore');
+writeFileSync('./.gitignore', fileText + '\nbuild/');
+```
+
+package.json scripts:deploy를 다음과 같이 수정하는 것으로 npm run deploy를 한번 사용하는 것으로 build 폴더를 핸들링하면서 publish를 할 수 있게 되었다.
+```
+"deploy": "npm run build && npm run removebuild && gh-pages -d build && npm run addbuild"
+```
