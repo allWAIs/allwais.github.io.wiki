@@ -86,12 +86,14 @@ gh-pages를 publish는 build 폴더에 bundle된 파일을 업로드한다. 문�
 git에 업로드할 때 build폴더가 gitignore에 없어야하지만, gh-pages에서 업로드를 위해서는 build가 gitignore에 없어야한다
 
 ## 해결책
+
 ```
 npm run build
 remove build/ .gitignore
 gh-pages -d build
 add build/ .gitignore
 ```
+
 물론 remove build/ .gitignore와, add build/ .gitignore는 존재하지 않는 명령어이기 때문에 이를 새로 만들어줄 필요가 있었다. 명령어를 remove add 두 개로 나누기 때문에, cmd 폴더에 파일을 addBuild.js, removeBuild.js 두개로 만들었다.
 
 removeBuild.js
@@ -131,3 +133,96 @@ library를 배포할 때 type을 module로 배포해준 것이 문제가 됬었�
   "types": "index.d.ts",
   "module": "index.esm.js",
 ```
+
+# 2022.12.09
+SVG가 fill, color 어떤 attribute를 바꿔도 색이 안 바뀌는 현상이 있었다. 받은 파일이 색이 고정이 되어 있었기 때문에 색이 고정되어 있었다. 이를 해결하기 위해 svg에 변수를 넣는 방법으로 해결하였다.
+
+# 2022.12.12 ~ 2022.12.14
+## 문제점
+사이트에 개선 사항을 제출하면 Github의 issue에 글이 작성되도록 만들기 위하여 Github Api를 사용하였다.
+<br/>
+Github Api에 401(권한 없음) 에러가 발생했다.
+<br/>
+![image](https://user-images.githubusercontent.com/18400730/207658496-eaf42cb4-c0a1-4a65-bc69-bd314d9e12f0.png)
+
+![image](https://user-images.githubusercontent.com/18400730/207659153-1e8a8c95-833a-460c-957d-8a46c67609be.png)
+
+![image](https://user-images.githubusercontent.com/18400730/207659299-d57665fd-1412-469c-8a7c-283ed5557f65.png)
+
+## 해결책
+모두 Github Api의 api key가 잘못 입력되어 나온 값이다. Github api의 계정은 Personal 계정과 Organization 계정 두 가지가 있다. 이 중에서 Personal 계정은 간단하게 Personal access token을 만들고 사용하면 된다. 하지만 Organization은 토큰이 Oauth Apps token과 Git apps token이 두 가지가 있다. Git issue를 작성하기 위해서는 Git apps token이 필요했다. Git apps token에는 private와 client 두 종류가 있는데, 지금의 경우에는 private key만 사용하였다.
+
+Personal access token
+```
+const octokit = new Octokit({
+	auth: "secret123"
+});
+```
+Organization private key
+```
+const octokit = new Octokit({
+  authStrategy: createAppAuth,
+  auth: {
+    appId: process.env.REACT_APP_APP_ID,
+    privateKey: process.env.REACT_APP_PRIVATE_KEY,
+    clientId: process.env.REACT_APP_CLIENT_ID,
+    clientSecret: process.env.REACT_APP_CLIENT_SECRET,
+    installationId: process.env.REACT_APP_INSTALLATION_ID,
+  },
+});
+```
+위의 에러가 발생한 이유는 처음에 Organization private key처럼 객체로 auth를 불러야하고 authStategy에 createAppAuth 함수를 넣어줬어야 했지만, 일반 Personal access token을 사용하는 방법으로 사용하여 에러가 떴었다.
+
+## 문제점
+apikey를 공개하지 않고 사용하기 위해서는 env파일을 프론트단에 올리지 않아야 한다. gitpage에서 이를 숨기기 위해서는 github에 있는 secrets에 action에 키를 넣고 actions로 env를 사용하면 된다. 
+<br/>
+
+```
+  auth: {
+    appId: process.env.REACT_APP_APP_ID,
+    privateKey: process.env.REACT_APP_PRIVATE_KEY,
+    clientId: process.env.REACT_APP_CLIENT_ID,
+    clientSecret: process.env.REACT_APP_CLIENT_SECRET,
+    installationId: process.env.REACT_APP_INSTALLATION_ID,
+  },
+```
+
+![image](https://user-images.githubusercontent.com/18400730/207667223-ff3b82f4-cc61-4734-9518-9f89f90a785f.png)
+<br/>
+1. git action에서 값이 입력되지 않은 경우
+
+![image](https://user-images.githubusercontent.com/18400730/207667328-bd9a4579-226a-4bcd-8aee-0d205f8f3be8.png)
+<br/>
+2. 1번을 해결하였으나 값이 undefined인 경우
+
+## 해결책
+1. git action에서 값이 입력되지 않은 이유는, secrets에 codespaces에 값을 입력했기 때문에 값이 비어있었다. actions에서 사용하기 위해서는 secrets에 actions에 값을 넣어야한다.
+<br/>
+2. 1번을 해결하였으나 값이 undefined인 경우는 env가 적절하지 못하게 설정되어 있었기 때문이다. process.env를 사용하기 위해서는 deploy가 되는 시점에서 env가 입력되어야한다. 
+```
+name: CI
+on: [push]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v3
+      - name: Build
+        run: |
+          git config --global user.email "namhundred@naver.com"
+          git config --global user.name "Github Actions Bot"
+          npm install
+          npm run-script build
+      - name: Deploy
+        env:
+          REACT_APP_APP_ID: ${{ secrets.REACT_APP_APP_ID }}
+          REACT_APP_CLIENT_ID: ${{ secrets.REACT_APP_CLIENT_ID }}
+          REACT_APP_CLIENT_SECRET: ${{ secrets.REACT_APP_CLIENT_SECRET }}
+          REACT_APP_INSTALLATION_ID: ${{ secrets.REACT_APP_INSTALLATION_ID }}
+          REACT_APP_PRIVATE_KEY: ${{ secrets.REACT_APP_PRIVATE_KEY }}
+        run: |
+          git remote set-url origin <https://x-access-token>:${{ secrets.GITHUB_TOKEN }}@github.com/$GITHUB_REPOSITORY
+          npm run deploy
+```
+Deploy workflow를 보면 npm run deploy와 같은 블록에 env를 넣었다. 위와 같이 사용하면 deploy된 곳에서 env를 사용할 수 있다
