@@ -173,6 +173,29 @@ const octokit = new Octokit({
 ```
 위의 에러가 발생한 이유는 처음에 Organization private key처럼 객체로 auth를 불러야하고 authStategy에 createAppAuth 함수를 넣어줬어야 했지만, 일반 Personal access token을 사용하는 방법으로 사용하여 에러가 떴었다.
 
+### 문제점
+Organization에서 발급받은 PrivateKey를 사용하려고하니 다음과 같은 에러가 발생했다.
+![image](https://user-images.githubusercontent.com/18400730/207757335-7b83c5d6-29ec-4858-8a7a-947d3861dd5f.png)
+발급 받은 파일과 사용할 format이 다르기 때문에 발생했다.
+
+### 해결책
+format을 사용하기위해 
+
+```
+const NodeRSA = require("node-rsa");
+const PRIVATE_KEY =  `-----BEGIN RSA PRIVATE KEY-----
+....something 
+....something
+....something
+-----END RSA PRIVATE KEY-----`;
+const key = new NodeRSA(PRIVATE_KEY);
+const privateKeyPkcs8 = key.exportKey("pkcs8-private-pem");
+console.log(privateKeyPkcs8);
+```
+
+node-rsa 라이브러리를 사용하여 키를 바꾸어 사용하였다.
+
+
 ## 문제점
 apikey를 공개하지 않고 사용하기 위해서는 env파일을 프론트단에 올리지 않아야 한다. gitpage에서 이를 숨기기 위해서는 github에 있는 secrets에 action에 키를 넣고 actions로 env를 사용하면 된다. 
 <br/>
