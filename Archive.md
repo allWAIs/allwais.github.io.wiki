@@ -199,6 +199,8 @@ apikey를 공개하지 않고 사용하기 위해서는 env파일을 프론트�
 1. git action에서 값이 입력되지 않은 이유는, secrets에 codespaces에 값을 입력했기 때문에 값이 비어있었다. actions에서 사용하기 위해서는 secrets에 actions에 값을 넣어야한다.
 <br/>
 2. 1번을 해결하였으나 값이 undefined인 경우는 env가 적절하지 못하게 설정되어 있었기 때문이다. process.env를 사용하기 위해서는 deploy가 되는 시점에서 env가 입력되어야한다. 
+
+
 ```
 name: CI
 on: [push]
@@ -225,4 +227,6 @@ jobs:
           git remote set-url origin <https://x-access-token>:${{ secrets.GITHUB_TOKEN }}@github.com/$GITHUB_REPOSITORY
           npm run deploy
 ```
+
+
 Deploy workflow를 보면 npm run deploy와 같은 블록에 env를 넣었다. 위와 같이 사용하면 deploy된 곳에서 env를 사용할 수 있다
