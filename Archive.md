@@ -173,12 +173,12 @@ const octokit = new Octokit({
 ```
 위의 에러가 발생한 이유는 처음에 Organization private key처럼 객체로 auth를 불러야하고 authStategy에 createAppAuth 함수를 넣어줬어야 했지만, 일반 Personal access token을 사용하는 방법으로 사용하여 에러가 떴었다.
 
-### 문제점
+## 문제점
 Organization에서 발급받은 PrivateKey를 사용하려고하니 다음과 같은 에러가 발생했다.
 ![image](https://user-images.githubusercontent.com/18400730/207757335-7b83c5d6-29ec-4858-8a7a-947d3861dd5f.png)
 발급 받은 파일과 사용할 format이 다르기 때문에 발생했다.
 
-### 해결책
+## 해결책
 format을 사용하기위해 
 
 ```
