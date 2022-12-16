@@ -1,11 +1,13 @@
 1. Readme 수정
 
-2. Github에 로그인인이 안된경우
+2. Github에 로그인인이 안된경우(vvv)
 
-3. 이슈를 남길 때 이슈 내용이 없는 경우
+3. 이슈를 남길 때 이슈 내용이 없는 경우(v)
 
-4. 추가 Component
+4. 추가 Component(vv)
 
-5. Button border 색 적용
+5. Button border 색 적용(v)
 
-6. 900~890px 사이에 겹치는 구간 제거
+6. 900~890px 사이에 겹치는 구간 제거(v)
+
+7. SEO 개선(v)
