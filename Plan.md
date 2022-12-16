@@ -7,3 +7,5 @@
 4. 추가 Component
 
 5. Button border 색 적용
+
+6. 900~890px 사이에 겹치는 구간 제거
