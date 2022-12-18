@@ -253,3 +253,29 @@ jobs:
 
 
 Deploy workflow를 보면 npm run deploy와 같은 블록에 env를 넣었다. 위와 같이 사용하면 deploy된 곳에서 env를 사용할 수 있다
+
+# 2022.12.18
+![image](https://user-images.githubusercontent.com/18400730/208291434-e03214cd-beac-4090-a8f9-9e64f63a15cd.png)
+
+![image](https://user-images.githubusercontent.com/18400730/208291450-0f431a24-7e88-4fc9-a831-46a772a8bd7c.png)
+
+Fragment의 key 해결방법
+
+```
+import { Fragment } from 'react';
+interface Indent {
+  n?: number;
+}
+export function Indent({ n }: Indent) {
+  return (
+    <>
+      {n
+        ? Array(n)
+            .fill(0)
+            .map((_, index) => <Fragment key={index}>&nbsp;</Fragment>)
+        : null}
+    </>
+  );
+}
+```
+React의 Fragment를 사용하는 방법을 이용하여 해결하였다.
